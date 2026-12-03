@@ -464,21 +464,21 @@ const EmployeesPage = ({ user }: EmployeesPageProps) => {
         const doubleClockedInIds = Array.from(sessionsByPerson.entries())
           .filter(([, count]) => count > 1)
           .map(([personId]) => personId);
-          
+
 
         setDoubleClockedInIds(doubleClockedInIds);
 
-        const sortedLive = [...liveSessions].sort((a,b) => {
+        const sortedLive = [...liveSessions].sort((a, b) => {
           const aDouble = doubleClockedInIds.includes(String(a.person_id));
-            const bDouble = doubleClockedInIds.includes(String(b.person_id));
+          const bDouble = doubleClockedInIds.includes(String(b.person_id));
 
-            if (aDouble !== bDouble){
-              return aDouble ? -1 : 1;
-            }
+          if (aDouble !== bDouble) {
+            return aDouble ? -1 : 1;
+          }
 
-            return (
-              new Date(b.login_timestamp).getTime() - new Date(a.login_timestamp).getTime()
-            );
+          return (
+            new Date(b.login_timestamp).getTime() - new Date(a.login_timestamp).getTime()
+          );
         })
 
         setLiveSession(sortedLive)
@@ -926,7 +926,8 @@ const EmployeesPage = ({ user }: EmployeesPageProps) => {
 
 
                     <td className="py-3 text-center ">
-                      <div className="flex items-center justify-center  py-1  gap-4 ">
+                      <div className="flex items-center justify-center py-1 gap-4 ">
+
                         {(doubleClockedInIds.includes(String(session.person_id)) ||
                           session.session_status === 3 ||
                           session.session_status === 4) && (
@@ -936,9 +937,9 @@ const EmployeesPage = ({ user }: EmployeesPageProps) => {
                               <AlertTriangle className="h-3 w-3 text-red-400" />
 
                               <div className="absolute bottom-full -translate-x-1/2 mb-2
-                                whitespace-nowrap bg-gray-900 text-white text-xs px-3 py-2
-                                rounded-lg shadow-lg opacity-0 group-hover:opacity-100
-                                transition-opacity pointer-events-none z-50 ">
+            whitespace-nowrap bg-gray-900 text-white text-xs px-3 py-2
+            rounded-lg shadow-lg opacity-0 group-hover:opacity-100
+            transition-opacity pointer-events-none z-50 ">
 
                                 {doubleClockedInIds.includes(String(session.person_id)) && (
                                   <div>Double clocked in</div>
@@ -953,17 +954,18 @@ const EmployeesPage = ({ user }: EmployeesPageProps) => {
                                 )}
 
                               </div>
-
-                              <button className="flex items-center justify-center hover:bg-gray-900/30 w-6 h-6 rounded-lg"
-                                id="edit-button"
-                                onClick={() => { openEdit(session) }}
-                              // className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition"
-                              >
-                                <Pencil className="h-3 w-3 text-gray-400" />
-                              </button>
                             </div>
                           )
                         }
+
+                        <button className="flex items-center justify-center hover:bg-gray-900/30 w-6 h-6 rounded-lg"
+                          id="edit-button"
+                          onClick={() => { openEdit(session) }}
+                        // className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition"
+                        >
+                          <Pencil className="h-3 w-3 text-gray-400" />
+                        </button>
+
                       </div>
                     </td>
                   </tr>
